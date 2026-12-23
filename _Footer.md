@@ -1,0 +1,1 @@
+Published automatically from [the articles in the repository](https://github.com/traczpol-ai/huherko-fakesmtp/tree/master/Huherko.FakeSmtp/ClientApp/src/wiki/articles). Changes made here are overwritten.

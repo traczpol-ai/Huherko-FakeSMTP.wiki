@@ -1,0 +1,73 @@
+*Build the image, ports, volume, first administrator and settings.*
+
+| | |
+| --- | --- |
+| **Not verified** | The Linux image is tested automatically (start, delivery, restart, configuration, read-only file system). The arm64 and Windows images are not tested. |
+
+No ready image is published. You build it from the source code.
+
+## Build and start
+
+```bash
+dotnet publish Huherko.FakeSmtp -c Release -o out
+docker build -f Dockerfile.linux -t huherko-fakesmtp .
+docker run -d --name fakesmtp -p 127.0.0.1:5000:8080 -p 25:2525 -v fakesmtp-data:/fakesmtp huherko-fakesmtp
+```
+
+`docker-compose.yml` in the repository does the same and also maps IMAP and POP3.
+
+## Ports and data
+
+| Inside the container | Meaning |
+| --- | --- |
+| 8080 | web panel and API |
+| 2525 | SMTP |
+| 1143 | IMAP |
+| 1110 | POP3 |
+| `/fakesmtp/HuherkoFakeSMTP` | data directory; keep it in a volume |
+
+The process runs as the user `app` without root rights. The image has a `HEALTHCHECK` that calls [the health check](Health-check).
+
+## Create the first administrator
+
+Stop the container first, then create the account with the same volume. The password and its confirmation come from standard input:
+
+```bash
+docker stop fakesmtp
+printf '%s\n%s\n' "$PASSWORD" "$PASSWORD" | docker run -i --rm -v fakesmtp-data:/fakesmtp huherko-fakesmtp --bootstrap-admin --admin-user admin
+docker start fakesmtp
+```
+
+Or read the one-time token and use the [setup page](First-start-and-first-administrator#setup-page-from-another-computer):
+
+```bash
+docker exec fakesmtp cat /fakesmtp/HuherkoFakeSMTP/bootstrap-token.txt
+```
+
+## Settings
+
+Use environment variables with two underscores, for example `-e ServerOptions__TlsMode=StartTls`. See [Where settings come from](Where-settings-come-from).
+
+## Images
+
+| File | Platform |
+| --- | --- |
+| `Dockerfile.linux` | Linux x64 |
+| `Dockerfile.linux.arm64` | Linux arm64 |
+| `Dockerfile.windows.ltsc2025` | Windows Server 2025 host |
+
+## Problems and fixes
+
+| Problem | Fix |
+| --- | --- |
+| The data is gone after `docker rm` | mount a volume at `/fakesmtp` |
+| Errors about IPv6 at the start | set `ServerOptions__DisableIPv6=true` |
+| Other computers reach the panel over plain `http` | publish the port as `127.0.0.1:5000:8080` and put a reverse proxy with TLS in front |
+| "The certificate could not be saved" with `--read-only` | the volume has to stay writable; only the root file system may be read-only |
+
+## Related articles
+
+- [First start and first administrator](First-start-and-first-administrator): Create the administrator, sign in and do the first configuration.
+- [Where settings come from](Where-settings-come-from): Settings files, environment variables, command line, and which one wins.
+- [Health check](Health-check): Address for monitoring systems, load balancers and Docker.
+- [Data directory](Data-directory): Where the program stores its data, what each file is and who may read it.
