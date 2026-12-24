@@ -61,7 +61,7 @@ Start with `--debugsettings` to print the values. Or open [Diagnostics](Diagnost
 ## Related articles
 
 - [Server settings](Server-settings): Every option of ServerOptions with default, command line argument and meaning.
-- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys and Entra ID.
+- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys, session keys and Entra ID.
 - [Command line](Command-line): Commands and arguments of the program Huherko.FakeSmtp.
 - [Data directory](Data-directory): Where the program stores its data, what each file is and who may read it.
 - [Settings dialog](Settings-dialog): Every tab of the Settings, what is set there and which article explains it.

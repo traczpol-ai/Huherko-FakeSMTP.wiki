@@ -130,7 +130,7 @@ Details: [Retention](Retention), [Export messages](Export-messages).
 
 ## Related articles
 
-- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys and Entra ID.
+- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys, session keys and Entra ID.
 - [Where settings come from](Where-settings-come-from): Settings files, environment variables, command line, and which one wins.
 - [Command line](Command-line): Commands and arguments of the program Huherko.FakeSmtp.
 - [Settings dialog](Settings-dialog): Every tab of the Settings, what is set there and which article explains it.

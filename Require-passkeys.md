@@ -76,4 +76,4 @@ Administrators sign in with a password only. Choose a long one, limit the networ
 - [Passkeys](Passkeys): Register a passkey, sign in with it, and what mail programs need.
 - [Users](Users): Create accounts, give permissions, reset passwords, unlock and delete.
 - [API tokens](API-tokens): Create and revoke tokens for scripts, build pipelines and mail programs.
-- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys and Entra ID.
+- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys, session keys and Entra ID.

@@ -21,6 +21,7 @@
 | `bootstrap-token.txt` | one-time token until the first administrator exists |
 | `tls` | certificate that was uploaded in the panel, with private key |
 | `selfsigned-certificate.pfx`, `selfsigned-certificate.cer` | certificate that the program created |
+| `session-keys` | Linux and macOS: keys of the session cookies, encrypted with a certificate that is stored elsewhere, see [Session keys](Other-settings#session-keys-on-linux) |
 | `branding` | own name and logo |
 | `exports` | finished exports, deleted after 24 hours |
 | `logs` | [log files](Log-files), if switched on |

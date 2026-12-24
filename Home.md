@@ -91,7 +91,7 @@ Every setting, its default and where to change it.
 
 - [Where settings come from](Where-settings-come-from): Settings files, environment variables, command line, and which one wins.
 - [Server settings](Server-settings): Every option of ServerOptions with default, command line argument and meaning.
-- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys and Entra ID.
+- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys, session keys and Entra ID.
 - [Command line](Command-line): Commands and arguments of the program Huherko.FakeSmtp.
 - [Data directory](Data-directory): Where the program stores its data, what each file is and who may read it.
 - [Backup and restore](Backup-and-restore): Save the data directory, restore it and move to another computer.

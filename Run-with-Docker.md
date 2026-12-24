@@ -11,7 +11,7 @@ No ready image is published. You build it from the source code.
 ```bash
 dotnet publish Huherko.FakeSmtp -c Release -o out
 docker build -f Dockerfile.linux -t huherko-fakesmtp .
-docker run -d --name fakesmtp -p 127.0.0.1:5000:8080 -p 25:2525 -v fakesmtp-data:/fakesmtp huherko-fakesmtp
+docker run -d --name fakesmtp -p 127.0.0.1:5000:8080 -p 25:2525 -v fakesmtp-data:/fakesmtp -v fakesmtp-keys:/fakesmtp-keys huherko-fakesmtp
 ```
 
 `docker-compose.yml` in the repository does the same and also maps IMAP and POP3.
@@ -25,6 +25,7 @@ docker run -d --name fakesmtp -p 127.0.0.1:5000:8080 -p 25:2525 -v fakesmtp-data
 | 1143 | IMAP |
 | 1110 | POP3 |
 | `/fakesmtp/HuherkoFakeSMTP` | data directory; keep it in a volume |
+| `/fakesmtp-keys` | certificate that encrypts the [session keys](Other-settings#session-keys-on-linux); keep it in a second volume |
 
 The process runs as the user `app` without root rights. The image has a `HEALTHCHECK` that calls [the health check](Health-check).
 
@@ -61,9 +62,10 @@ Use environment variables with two underscores, for example `-e ServerOptions__T
 | Problem | Fix |
 | --- | --- |
 | The data is gone after `docker rm` | mount a volume at `/fakesmtp` |
+| Everybody has to sign in again after `docker rm` | mount a volume at `/fakesmtp-keys` as well |
 | Errors about IPv6 at the start | set `ServerOptions__DisableIPv6=true` |
 | Other computers reach the panel over plain `http` | publish the port as `127.0.0.1:5000:8080` and put a reverse proxy with TLS in front |
-| "The certificate could not be saved" with `--read-only` | the volume has to stay writable; only the root file system may be read-only |
+| "The certificate could not be saved" with `--read-only` | the volumes have to stay writable; only the root file system may be read-only |
 
 ## Related articles
 

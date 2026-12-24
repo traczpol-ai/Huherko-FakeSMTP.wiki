@@ -79,5 +79,5 @@ The program uses the code flow with PKCE and checks signature, issuer, audience,
 
 - [Users](Users): Create accounts, give permissions, reset passwords, unlock and delete.
 - [Sign in and sign out](Sign-in-and-sign-out): Password, passkey and Microsoft sign-in, session length and lock-out.
-- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys and Entra ID.
+- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys, session keys and Entra ID.
 - [Require passkeys](Require-passkeys): Second factor for local users, for everybody or for one person.

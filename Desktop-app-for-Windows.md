@@ -46,4 +46,4 @@ The same accounts and rights apply as in the browser.
 ## Related articles
 
 - [Install on Windows with the MSI](Install-on-Windows-with-the-MSI): The installation wizard page by page, silent installation and what gets installed.
-- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys and Entra ID.
+- [Other settings](Other-settings): Options for the browser, desktop app, relay, passkeys, session keys and Entra ID.
