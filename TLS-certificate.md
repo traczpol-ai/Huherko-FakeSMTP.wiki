@@ -16,7 +16,7 @@ One certificate is used for SMTP, IMAP, POP3 and, if you want, the panel. Withou
 2. Choose a `.pfx` or `.p12` file and type its password.
 3. Press **Check file**. Nothing is changed yet.
 4. Press **Use this certificate**. SMTP and IMAP restart; POP3 uses it for new connections.
-5. Switch on [TLS for the mail servers](TLS-for-mail-servers) and [HTTPS for the panel](HTTPS-for-the-panel). The certificate alone encrypts nothing.
+5. Switch on [TLS for the mail servers](TLS-for-mail-servers) and [HTTPS for the panel](HTTPS-for-the-panel). IMAP and POP3 use the certificate at once; SMTP and the panel only after that.
 
 **Remove uploaded certificate** goes back to the source that was used before.
 

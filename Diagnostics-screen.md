@@ -44,7 +44,7 @@ After a change of ports the row IMAP shows `Failed` with "AddressAlreadyInUse": 
 | --- | --- |
 | External relay and delivery are enabled | correct if you want it; otherwise [switch relay off](Relay-send-mail-out-of-the-server) |
 | Relay is enabled, but no relay rules are defined | add [rules](Relay-rules) or switch it off |
-| IMAP or POP3 accepts passwords without TLS | switch on [TLS](TLS-for-mail-servers) or limit the address |
+| IMAP or POP3 accepts passwords without TLS | an administrator turned the encryption off: switch on [TLS](TLS-for-mail-servers) or limit the address |
 | Anonymous access is enabled | switch off `ImapAllowAnonymous` or `Pop3AllowAnonymous` |
 | Audit log retention is disabled | set a number of days |
 | Message storage exceeds the configured limit | raise it or delete the oldest messages |

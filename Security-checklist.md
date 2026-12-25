@@ -15,7 +15,7 @@
 
 ## Mail
 
-- IMAP and POP3 are off if nobody uses them; otherwise they have [TLS](TLS-for-mail-servers).
+- IMAP and POP3 are off if nobody uses them; otherwise their [encryption](TLS-for-mail-servers) stays on.
 - [Relay](Relay-send-mail-out-of-the-server) is off, or its rules name exact recipients.
 - "Allow Any Credentials" is off if only known applications may send.
 
