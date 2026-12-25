@@ -19,6 +19,7 @@
 | `database.db`, `database.db-wal`, `database.db-shm` | messages, accounts, rules, listeners, audit log and read log (SQLite) |
 | `appsettings.json` | settings that the panel saves |
 | `bootstrap-token.txt` | one-time token until the first administrator exists |
+| `initial-admin-password.txt` | [one-time password](First-start-and-first-administrator#one-time-password) of the first administrator until it is changed |
 | `tls` | certificate that was uploaded in the panel, with private key |
 | `selfsigned-certificate.pfx`, `selfsigned-certificate.cer` | certificate that the program created |
 | `session-keys` | Linux and macOS: keys of the session cookies, encrypted with a certificate that is stored elsewhere, see [Session keys](Other-settings#session-keys-on-linux) |

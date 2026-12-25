@@ -25,7 +25,7 @@ These do one task and end.
 | `--deployment-info` | listeners, addresses and state as JSON, without secrets |
 | `--install-service`, `--uninstall-service` | registers or removes a simple Windows service; the [scripts](Install-on-Windows-from-the-zip-package) and the [MSI](Install-on-Windows-with-the-MSI) do more |
 
-Both administrator commands read the password twice from standard input. A password as an argument is refused.
+Both administrator commands read the password twice from standard input. A password as an argument is refused. `--bootstrap-admin` with `--generate-password` reads nothing and saves a [one-time password](First-start-and-first-administrator#one-time-password) in a file.
 
 ```bash
 Huherko.FakeSmtp --reset-admin-password --admin-user=admin --baseappdatapath=/var/lib/fakesmtp
